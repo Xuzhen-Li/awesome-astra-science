@@ -1,16 +1,18 @@
 # Contributing
 
-This list collects AI projects in science that anyone can open and inspect. It has two parts:
+This list collects projects built by AI models and coding agents that anyone can open, run or play. It has three parts:
 
-- The science sections (Proteins and DNA, Math and algorithms, and so on): projects with a paper or maker's page and a resource to open, such as a repo, database, web tool, or API.
-- Model showcases: works produced by a single model on its own, taken from the maker's own pages and accompanied by a still. GPT-6 Astra is currently the only model listed there.
+- The main sections (Hardcore engineering, Games and interactive experiments, Useful apps and developer tools, 3D, hardware and creative visuals, Science, math and data): projects whose own README, repository description or creator's post says that an AI model or coding agent wrote them, or wrote most of them.
+- Official model and lab showcases: works produced by a single model, taken from the maker's own pages and shown with a still.
+- The [AI-for-Science archive](archive/ai-science.md): the 21 entries from the earlier version of this list. It is kept for reference and is not being extended.
 
-## A science entry needs
+## A project entry needs
 
-- A `###` heading: project name, followed by maker and year in brackets.
-- One or two lines describing what the AI did. Include numbers only if the paper or source page states them; copy them directly rather than rounding up.
-- `Paper:` or `Preprint:` with a link you have read.
-- `Code:`, `Open it:`, `Data:`, or `API:` with a link people can use. If there is nothing to open, mention that in the PR.
+- A `###` heading with the project name linked to its public repository or official page.
+- `Model/Agent:` naming only the model, agent or tool that the primary source names. If the source only says "AI agents", say so.
+- `Build mode:` a short note on how it was built, for example an autonomous agent loop, parallel agents, a single prompt, or a person directing an agent over many turns.
+- One or two sentences on what the project is and what makes it interesting. Include numbers only if the source states them.
+- `Demo:`, `Site:` or `Write-up:` links when they exist and open.
 - The same entry in both [README.md](README.md) and [README.zh.md](README.zh.md).
 - One row per page you read in [SOURCES_READ.tsv](SOURCES_READ.tsv): URL, entry, date read, and note.
 
@@ -22,7 +24,8 @@ Follow the rules in [templates/CASE.md](templates/CASE.md): the maker's own page
 
 ## Please do not send
 
-- "I used model X to..." posts from third parties
+- Projects where AI only assisted a human author and the source does not say the AI wrote most of it
+- Tools that help people use AI, rather than projects made by AI
 - Benchmark scores without an underlying project
 - News articles or commentary
 - Claims not supported by the source
