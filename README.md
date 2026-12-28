@@ -1,155 +1,246 @@
-# Fun AI Science
+# Awesome Built by AI
+
+[![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
 
 English · [中文](README.zh.md)
 
-A curated collection of AI projects in science that you can open, run, or inspect yourself, covering protein models, math search, weather forecasting, lab agents, and AI "research teams". Every entry links to its primary paper and to the code, data, or tool you can try. All numbers in the science entries come straight from the linked pages, read on 2026-11-15 and recorded in [SOURCES_READ.tsv](SOURCES_READ.tsv). The GPT-6 Astra section is carried over from an earlier version of this list and was not re-checked.
+A hand-picked list of genuinely interesting projects built by AI models and coding agents: compilers, emulators, operating systems, databases, playable games, handy apps, 3D worlds, synths, code-made films, and scientific software. Every entry points to a public repo or an official page, credits the model or agent named by the project's own source, and notes briefly how it came together. All model and build details come straight from each project's README, repository description, or author write-up, checked on 2026-12-28 and logged in [SOURCES_READ.tsv](SOURCES_READ.tsv).
 
-The repository name `awesome-astra-science` is a holdover from when this list only covered GPT-6 Astra. Those projects are still included below under [Model showcases](#model-showcases).
+This repo started out as `awesome-astra-science`, cataloging AI projects in science. Those 21 original entries remain untouched in the [AI-for-Science archive](archive/ai-science.md), and the 12 official GPT-6 Astra works from the old list live below under [Official model and lab showcases](#official-model-and-lab-showcases).
 
-## How entries are chosen
+## What counts as "built by AI"
 
-- The project produced a verifiable scientific result, such as a structure, a proof, a forecast, a molecule, or a lab result.
-- It has a primary source, either the paper itself or the creator's own page.
-- There is something concrete you can open, like a repository, a database, a web tool, or an API.
-- Each entry gives a brief, one- or two-line summary of what the AI did, using only numbers from the source, with no benchmark tables or press coverage.
+- It has to be real and reachable: working software, a playable game, or a finished creative piece you can actually open via a public repository, a live demo, or an official page.
+- A primary source (the project's own README, its repo description, or the creator's own post) states that an AI model or coding agent wrote it, or wrote most of it. Each entry credits only the model or tool that source names.
+- The entry explains how it was built, whether through an autonomous agent loop, parallel agents, a single prompt, or a person steering an agent across many turns.
+- Out of scope: projects where AI only assisted a human author, tools built for using AI, benchmark scores, and news articles.
+- Keep descriptions crisp: one or two sentences on what the project is and why it stands out, citing numbers only when the source provides them.
 
 ## Contents
 
-- [Proteins and DNA](#proteins-and-dna): 7
-- [Math and algorithms](#math-and-algorithms): 3
-- [Materials](#materials): 1
-- [Weather and Earth](#weather-and-earth): 2
-- [Chemistry agents](#chemistry-agents): 2
-- [AI research teams](#ai-research-teams): 6
-- [Model showcases](#model-showcases): GPT-6 Astra (OpenAI), 12 works
+- [Hardcore engineering](#hardcore-engineering): 9
+- [Games and interactive experiments](#games-and-interactive-experiments): 9
+- [Useful apps and developer tools](#useful-apps-and-developer-tools): 4
+- [3D, hardware and creative visuals](#3d-hardware-and-creative-visuals): 8
+- [Science, math and data](#science-math-and-data): 3
+- [Official model and lab showcases](#official-model-and-lab-showcases): 12 works
+- [Archive: AI for Science](#archive-ai-for-science)
 - [Adding entries](#adding-entries)
 
 ---
 
-## Proteins and DNA
+## Hardcore engineering
 
-### AlphaFold 2 (Google DeepMind, 2021)
-Predicts a protein's 3D structure directly from its amino-acid sequence. At CASP14, its accuracy was competitive with experimental structures in most cases.
-- Paper: [Jumper et al., Nature 2021](https://www.nature.com/articles/s41586-021-03819-2)
-- Open it: [AlphaFold Protein Structure Database](https://alphafold.ebi.ac.uk/), with over 200 million predicted structures that are free to browse and download
+Compilers, emulators, operating systems, databases, and low-level engines where the gritty details matter.
 
-### AlphaFold 3 (Google DeepMind, 2024)
-Goes beyond single proteins to predict how proteins bind and assemble with nucleic acids, small molecules, ions, and modified residues.
-- Paper: [Abramson et al., Nature 2024](https://www.nature.com/articles/s41586-024-07487-w)
-- Open it: [AlphaFold Server](https://alphafoldserver.com/) (web tool)
+### [Claude's C Compiler](https://github.com/anthropics/claudes-c-compiler)
+- Model/Agent: Claude Opus 4.6 in Claude Code
+- Build mode: Autonomous team of 16 parallel agents across close to 2,000 Claude Code sessions
+- A from-scratch C compiler in Rust, complete with its own assembler and linker, targeting x86-64, i686, AArch64, and RISC-V 64. Anthropic reports it can build Linux 6.9 on x86, ARM, and RISC-V, though the README notes that none of it has been validated for correctness.
+- Write-up: [Building a C compiler with a team of parallel Claudes](https://www.anthropic.com/research/building-c-compiler)
 
-### ESM3 (EvolutionaryScale, 2025)
-A protein language model prompted to design new fluorescent proteins. One bright fluorescent protein it created shares only 58% of its sequence with known fluorescent proteins, a gap the authors estimate at about 500 million years of evolution.
-- Paper: [Hayes et al., Science 2025](https://doi.org/10.1126/science.ads0018)
-- Code: [evolutionaryscale/esm](https://github.com/evolutionaryscale/esm) (now redirects to Biohub/esm)
+### [FastRender](https://github.com/wilsonzlin/fastrender)
+- Model/Agent: Cursor's parallel coding agents (the Cursor post notes that GPT-5.2 models worked best for its long autonomous runs)
+- Build mode: Hundreds of concurrent agents split into planner and worker roles, running for close to a week
+- An experimental Rust browser rendering engine that parses HTML and CSS, computes styles, lays out pages, and paints pixels inside a desktop browser shell. Cursor reports the agents wrote over 1 million lines of code across 1,000 files.
+- Write-up: [Scaling long-running autonomous coding](https://cursor.com/blog/scaling-agents)
 
-### Evo 2 (Arc Institute and partners, 2025)
-A DNA model trained on 9.3 trillion base pairs across all domains of life, capable of processing up to 1 million bases at a time.
-- Preprint: [Brixi et al., bioRxiv 2025](https://doi.org/10.1101/2025.02.18.638918)
-- Code: [ArcInstitute/evo2](https://github.com/ArcInstitute/evo2)
+### [vinext](https://github.com/cloudflare/vinext)
+- Model/Agent: Claude in OpenCode
+- Build mode: One Cloudflare engineer directing the model through over 800 OpenCode sessions in about a week
+- A reimplementation of the Next.js API surface on top of Vite that deploys to Cloudflare Workers with a single command. Cloudflare puts the whole build at about $1,100 in Claude API tokens.
+- Write-up: [How we rebuilt Next.js with AI in one week](https://blog.cloudflare.com/vinext/) · Site: [vinext.dev](https://vinext.dev/)
 
-### Whole phage genomes written by a genome model (2026)
-Genome language models designed complete bacteriophage genomes using phage ΦX174 as a template, resulting in 16 viable phages in lab tests.
-- Paper: [Science 2026](https://doi.org/10.1126/science.aec2657)
+### [pgrust](https://github.com/malisper/pgrust)
+- Model/Agent: Coding agents, mainly Codex (the author specifically names Codex 5.4 fast)
+- Build mode: Human-directed, tackling the codebase with Codex one component at a time
+- A Postgres-compatible database rewritten in Rust for fast analytics on Postgres data. The author describes coding agents as a massive accelerant, noting the first version was running real SQL queries within a little over three hours.
+- Write-up: [pgrust: rebuilding Postgres in Rust with AI](https://malisper.me/pgrust-rebuilding-postgres-in-rust-with-ai/)
 
-### AlphaGenome (Google DeepMind, 2025/2026)
-Reads 1 megabase of DNA at a time, predicts thousands of genome tracks, and scores the effects of genetic variants. The API is free for non-commercial use.
-- Paper: [Avsec et al., Nature 2026](https://doi.org/10.1038/s41586-025-10014-0) · preprint [bioRxiv 2025](https://doi.org/10.1101/2025.06.25.661532)
-- API and code: [google-deepmind/alphagenome](https://github.com/google-deepmind/alphagenome)
+### [ts-rattle](https://github.com/pingdotgg/ts-rattle)
+- Model/Agent: Claude Opus 5.6 in Claude Code
+- Build mode: Model-driven port, December 18 to 20, 2026
+- An experiment to see if Opus 5.6 could rebuild the TypeScript 7 compiler in Rattle, a language that had only just come out. The result is 840,000 lines of plain Rattle; the README says it produces the same output as the Rust port and runs faster on all 11 projects measured.
 
-### Nanobodies from a "Virtual Lab" (Stanford, 2025)
-An AI "principal investigator" agent led a team of AI scientist agents. Working with ESM, AlphaFold-Multimer, and Rosetta, they designed 92 new nanobodies against SARS-CoV-2 variants that were later tested in the lab.
-- Paper: [Swanson et al., Nature 2025](https://www.nature.com/articles/s41586-025-09442-9)
-- Code: [zou-group/virtual-lab](https://github.com/zou-group/virtual-lab)
+### [ZX Spectrum in Rattle](https://github.com/mark1010/zx-rattle)
+- Model/Agent: Claude Opus 5.5 in Claude Code
+- Build mode: Written by the model at the request and under the direction of the repository owner
+- A 48K ZX Spectrum emulator built in Rattle, a Rust-like language with proofs. Every build proves the entire emulator memory safe without a handwritten proof, while a browser page serves as its screen, keyboard, and speaker.
 
-## Math and algorithms
+### [vibeboy](https://github.com/northbymidwest/vibeboy)
+- Model/Agent: AI coding agents, primarily Claude
+- Build mode: Mostly generated by AI coding agents
+- A Rust emulator for the Game Boy and Game Boy Color that also covers SGB and GBA-in-GBC-mode hardware, down to Game Boy Camera, Printer, and rumble support. Runs straight in the browser with WebGPU rendering.
+- Demo: [Play in your browser](https://northbymidwest.github.io/vibeboy/)
 
-### FunSearch (Google DeepMind, 2023)
-Pairs an LLM that writes candidate programs with an evaluator that keeps the best ones. It found larger cap sets than previously known and discovered new heuristics for online bin packing.
-- Paper: [Romera-Paredes et al., Nature 2023](https://www.nature.com/articles/s41586-023-06924-6)
-- Code: [google-deepmind/funsearch](https://github.com/google-deepmind/funsearch)
+### [Slopix](https://github.com/davidklassen/slopix)
+- Model/Agent: Claude Code
+- Build mode: Vibe-coded from scratch; the README notes that Claude Code wrote every line under human prompts and direction
+- A bare-metal AArch64 kernel targeting QEMU virt, paired with a build system that bootstraps its own cross-toolchain from source.
 
-### AlphaEvolve (Google DeepMind, 2025)
-A coding agent that evolves programs over time. It found a way to multiply two 4×4 complex matrices in 48 scalar multiplications, raised the lower bound for the 11-dimensional kissing number to 593, and wrote a scheduling heuristic that recovers an average of 0.7% of Google's fleet-wide compute.
-- Paper: [Novikov et al., arXiv 2506.13131](https://arxiv.org/abs/2506.13131)
-- Check the results yourself: [google-deepmind/alphaevolve_results](https://github.com/google-deepmind/alphaevolve_results) (a Colab notebook that verifies each result)
+### [Coda](https://github.com/adamtwiss/coda)
+- Model/Agent: Claude Code
+- Build mode: Human-AI collaboration; Claude Code wrote every line, with direction, testing, and review handled by a human
+- A Rust UCI chess engine with a threat-aware NNUE written from scratch. According to the README, it plays around 3000 to 3080 on Lichess, placing it among the strongest engines not derived from Stockfish.
 
-### AlphaGeometry (Google DeepMind, 2024)
-Solved 25 out of 30 recent olympiad geometry problems, compared with 10 for the previous best method.
-- Paper: [Trinh et al., Nature 2024](https://www.nature.com/articles/s41586-023-06747-5)
-- Code: [google-deepmind/alphageometry](https://github.com/google-deepmind/alphageometry)
+## Games and interactive experiments
 
-## Materials
+Playable browser games, procedural sandboxes, and strange experiments you can jump straight into.
 
-### GNoME (Google DeepMind, 2023)
-Used graph networks to identify 2.2 million crystal structures that are stable relative to earlier data; 736 of them had already been synthesized independently in labs.
-- Paper: [Merchant et al., Nature 2023](https://www.nature.com/articles/s41586-023-06735-9)
-- Data and Colabs: [google-deepmind/materials_discovery](https://github.com/google-deepmind/materials_discovery)
+### [Long Wind (长风)](https://github.com/jbang2004/long-wind)
+- Model/Agent: Claude Opus 5.5 in Claude Code
+- Build mode: Zero human-written code; the author described the game in Chinese, playtested builds, and gave feedback while Opus 5.5 coordinated parallel sub-agents
+- A real-time wuxia action game in the browser built with three.js. The README notes that the first playable version took about a day.
+- Demo: [Play Long Wind](https://jbang2004.github.io/long-wind/)
 
-## Weather and Earth
+### [Rallybench](https://github.com/matthewthedude/rallybench)
+- Model/Agent: Claude Opus in Claude Code
+- Build mode: Built by the model under Matthew Abides's direction
+- A single rally stage in the browser running on its own WebGPU renderer and physics with no game engine underneath. The model handled the renderer, physics, audio, and even the menu lettering, and it supports steering wheels and online races.
+- Demo: [rallybenchbymatthewabides.xyz](https://rallybenchbymatthewabides.xyz/)
 
-### GraphCast (Google DeepMind, 2023)
-Forecasts hundreds of weather variables 10 days ahead at 0.25° global resolution in under a minute, outperforming the most accurate operational deterministic systems on 90% of 1380 targets.
-- Paper: [Lam et al., Science 2023](https://doi.org/10.1126/science.adi2336)
-- Code: [google-deepmind/graphcast](https://github.com/google-deepmind/graphcast) (now the WeatherNext repo, which still includes GraphCast)
+### [Turbo Kart Rally](https://github.com/bridge-mind/turbo-kart-rally)
+- Model/Agent: Claude Opus 5.5 in Claude Code
+- Build mode: Five sub-agents working in parallel from a single prompt, with no follow-up questions
+- An arcade kart racer in the spirit of Mario Kart, built entirely in three.js. Every mesh, texture, sound effect, and music track is generated in code at load time.
+- Demo: [Play Turbo Kart Rally](https://bridge-mind.github.io/turbo-kart-rally/)
 
-### Aurora (Microsoft, 2025)
-An Earth-system model trained on more than a million hours of geophysical data. It forecasts air quality, ocean waves, tropical cyclone tracks, and high-resolution weather.
-- Paper: [Bodnar et al., Nature 2025](https://www.nature.com/articles/s41586-025-09005-y)
-- Code: [microsoft/aurora](https://github.com/microsoft/aurora)
+### [Infinite Pokémon](https://github.com/Shellishack/infinite-pokemon)
+- Model/Agent: OpenAI Codex
+- Build mode: Generated by Codex from loosely sketched ideas supplied by a human
+- A Pokémon-style adventure whose world keeps writing itself as you play: a local harness reads your adventure history to propose new places, characters, and story hooks. A no-install browser demo comes with five prepared areas.
+- Demo: [Browser demo](https://infinite-pokemon-blond.vercel.app/)
 
-## Chemistry agents
+### [Three.js Quake](https://github.com/mrdoob/three-quake)
+- Model/Agent: Claude
+- Build mode: Ported by three.js creator Ricardo Cabello (mrdoob) working with Claude
+- A playable browser port of Quake running on three.js.
+- Demo: [Play Three.js Quake](https://mrdoob.github.io/three-quake/)
 
-### Coscientist (Carnegie Mellon, 2023)
-A GPT-4-based agent that plans and runs chemistry experiments on lab hardware, including optimizing palladium-catalyzed cross-coupling reactions.
-- Paper: [Boiko et al., Nature 2023](https://www.nature.com/articles/s41586-023-06792-0)
-- Code: [gomesgroup/coscientist](https://github.com/gomesgroup/coscientist)
+### [Quasar Saz](https://github.com/cleak/quasar-saz)
+- Model/Agent: Claude Code
+- Build mode: A dog's random keystrokes fed to Claude Code as game design instructions it had to obey
+- A six-stage Godot action game complete with a boss fight. Its creator, Caleb, wired Claude Code to read keyboard input from his cavapoo Momo and treat every mashed key as an intentional design directive.
 
-### ChemCrow (EPFL and Rochester, 2023/2024)
-An LLM agent equipped with 18 chemistry tools. It planned and carried out the synthesis of an insect repellent and three organocatalysts.
-- Paper: [Bran et al., Nature Machine Intelligence 2024](https://www.nature.com/articles/s42256-024-00832-8) · preprint [arXiv 2304.05376](https://arxiv.org/abs/2304.05376)
-- Code: [ur-whitelab/chemcrow-public](https://github.com/ur-whitelab/chemcrow-public)
+### [Celadon: The Long Ash](https://github.com/winchxyz/celadon)
+- Model/Agent: Claude Opus 5 in Ultracode mode
+- Build mode: Built with the model
+- A 3D pottery game with zero external art assets: you throw a pot, dry it, trim a foot, glaze it, fire it, and see what the kiln does. Clay, glaze chemistry, kiln behavior, and every texture are calculated at runtime.
+- Demo: [Play Celadon](https://winchxyz.github.io/celadon/)
 
-## AI research teams
+### [GRIDLOCK '02](https://github.com/OminousIndustries/gridlock-02)
+- Model/Agent: Claude Opus 5.6
+- Build mode: Output from Bijan Bowen's Claude Opus 5.6 test
+- An open-world macOS game set in fall 2002 New York City, where you skate, ride, and drive through twelve jobs. The entire game lives in a single C++17 file, generating the streets, vehicles, people, sound effects, and music at startup.
 
-### AI co-scientist (Google, 2025)
-A multi-agent system built on Gemini 2.0 that generates research hypotheses. Some of its drug-repurposing ideas for acute myeloid leukemia were confirmed in vitro.
-- Paper: [arXiv 2502.18864](https://arxiv.org/abs/2502.18864) · [Google Research blog](https://research.google/blog/accelerating-scientific-breakthroughs-with-an-ai-co-scientist/)
+### [Yarn Planet (毛线星球)](https://github.com/makerjackie/yarn-planet)
+- Model/Agent: Claude Opus 5.5 in Claude Code, with five Claude Sonnet 5.5 subagents and some follow-ups by DeepSeek
+- Build mode: AI handled most of the planning, coding, and integration while a human set the direction, playtested, and gave feedback
+- A miniature-planet walking game in the browser where your footsteps leave a colored thread behind, built with three.js and Cloudflare Durable Objects.
+- Demo: [yarn.ynot.games](https://yarn.ynot.games/)
 
-### Robin (2025)
-A multi-agent system that proposed ripasudil, a ROCK inhibitor already in clinical use, as a candidate treatment for dry age-related macular degeneration.
-- Paper: [arXiv 2505.13400](https://arxiv.org/abs/2505.13400)
-- Code: [Future-House/robin](https://github.com/Future-House/robin)
+## Useful apps and developer tools
 
-### Kosmos (2025)
-Runs for up to 12 hours on a given dataset and goal, executing about 42,000 lines of code and reading about 1,500 papers per run. Independent scientists judged 79.4% of the statements in its reports to be accurate.
-- Paper: [arXiv 2511.02824](https://arxiv.org/abs/2511.02824)
+Practical everyday utilities and self-hosted apps built to scratch real itches.
 
-### The AI Scientist (Sakana AI, 2024)
-Automates the research workflow from initial idea to code, experiments, and a full machine-learning paper for less than $15 per paper.
-- Paper: [Lu et al., arXiv 2408.06292](https://arxiv.org/abs/2408.06292)
-- Code: [SakanaAI/AI-Scientist](https://github.com/SakanaAI/AI-Scientist)
+### [OldPhoneDeck](https://github.com/GLAUCOMA82/OldPhoneDeck)
+- Model/Agent: Claude Code
+- Build mode: Built with Claude Code
+- Repurposes an old iPhone or iPad into a Stream Deck-style control panel for a Mac, with app keys, now-playing controls, and widgets. Needs no jailbreak and runs right in Safari, even on an iPhone 4S stuck on iOS 9.
 
-### The AI Scientist-v2 (Sakana AI, 2025)
-Submitted three fully AI-written papers to a peer-reviewed ICLR workshop, where one scored above the average human acceptance threshold.
-- Paper: [Yamada et al., arXiv 2504.08066](https://arxiv.org/abs/2504.08066)
+### [MacPilot](https://github.com/joonlab/MacPilot)
+- Model/Agent: Claude Code
+- Build mode: Built end-to-end with Claude Code
+- Turns any phone's browser into a wireless trackpad, keyboard, and Stream Deck for your Mac, supporting momentum scrolling, pinch-zoom, and three-finger swipes. Nothing needs to be installed on the phone.
 
-### Agent Laboratory (2025)
-Takes a human research idea through literature review, experiments, and report writing at an 84% lower cost than earlier autonomous research methods.
-- Paper: [Schmidgall et al., arXiv 2501.04227](https://arxiv.org/abs/2501.04227)
-- Code: [SamuelSchmidgall/AgentLaboratory](https://github.com/SamuelSchmidgall/AgentLaboratory)
+### [Memo](https://github.com/gitpod-io/memo)
+- Model/Agent: AI agents using Ona
+- Build mode: Built entirely by AI agents, with humans supplying intent and direction
+- A Notion-style note-taking app shipped during a two-week build-in-public sprint whose goal was to deliver the whole thing without a single line of human-written code.
+- Demo: [memo.software-factory.dev](https://memo.software-factory.dev/)
+
+### [Crate](https://github.com/megamaced/crate)
+- Model/Agent: Claude Code
+- Build mode: 100% AI-written under the direction of a human reviewer
+- A personal cataloguing app for Nextcloud that tracks the music, films, books, games, and comics you own or want, along with what they are worth, on a server you control.
+
+## 3D, hardware and creative visuals
+
+Hand-rolled WebGPU shaders, browser synths, tiny hardware deskmates, and short films drawn purely from code.
+
+### [Web Ocean](https://github.com/Noniv/web-ocean)
+- Model/Agent: Claude Code (Opus 5.5)
+- Build mode: The author asked for realistic water, left architecture and implementation to the model, and steered with feedback along the way
+- A from-scratch real-time ocean renderer on WebGPU with no engine, showing a sunset sea with simulated waves, whitecaps, sun glitter, and a physically based sky. The model checked its own work by taking screenshots reviewed by separate critic subagents.
+
+### [Atlantis](https://github.com/Noniv/atlantis)
+- Model/Agent: Claude Code (Fable 5.2)
+- Build mode: The model wrote all of the code, starting from a prompt kept in the repository
+- A procedural Atlantis you can fly through in the browser, with a marble garden city, crystal towers, and canals at golden hour. The whole scene is a single HTML file rendered with WebGPU, with no external images, models, or libraries.
+- Demo: [noniv.github.io/atlantis](https://noniv.github.io/atlantis/)
+
+### [AURORA synth (極光)](https://github.com/pixbvr/aurora-synth)
+- Model/Agent: Claude Code
+- Build mode: Built with Claude Code
+- A browser-based hybrid synthesizer packing virtual-analog, wavetable, FM, and physical-modelling engines, 100 presets, and a generative jam mode. Zero dependencies and no samples: every sound is synthesized live inside an AudioWorklet.
+- Demo: [aurora.pixbvr.com](https://aurora.pixbvr.com/)
+
+### [Casa Ocaso](https://github.com/Leonxlnx/casa-ocaso)
+- Model/Agent: Claude Code (Opus 5.5)
+- Build mode: Built with Claude Code
+- A real-time WebGPU scene in three.js recreating a cliffside living room bathed in golden-hour light.
+
+### [Lump, a desk buddy](https://github.com/joebentham/desk-buddy)
+- Model/Agent: Claude Code
+- Build mode: Built with Claude Code, drawings included
+- A little character on an ESP32-S3 display behind a glass prism that mirrors what your Claude sessions are up to: heads-down working, waving when a session needs you, and celebrating once a task finishes. Claude draws every frame in code.
+
+### [Tebeşir](https://github.com/avenoxai/tebesir)
+- Model/Agent: Claude Opus 5.6
+- Build mode: Code written by the model
+- A 3D presentation and three-minute film about the AI singularity, where a piece of chalk starts writing on its own in a classroom. Images, textures, models, music, and sound are all generated by code.
+
+### [Squirrel View](https://github.com/Zambrini/squirrel-view-opus-5-6)
+- Model/Agent: Claude Opus 5.6
+- Build mode: Credited to the model by the repository
+- A 30-second film touring an oak wood through the eyes of a red squirrel, built with Python and Blender Cycles and paired with synthesized sound. Everything in it comes from the code in the repo.
+
+### [Anything, Anywhere](https://github.com/sarpstar/anything-anywhere)
+- Model/Agent: Claude Opus 5.6
+- Build mode: The model wrote the code
+- A four-minute animated film following a sheet of paper that can turn into anything, drawn purely in JavaScript and WebGL2. The code draws all 5,760 frames at up to 4K, with no video model, image generator, or graphics library.
+
+## Science, math and data
+
+GPU simulation engines, reverse-engineered ML hardware drivers, and circuit tooling.
+
+### [ACEMD Engine](https://github.com/Acellera/acemd-engine)
+- Model/Agent: AI coding agents (the repository does not name a specific model)
+- Build mode: One agent rewrote the 2009 ACEMD codebase for current GPUs, then swarms of agents tuned it against a verifier they could not modify
+- A molecular dynamics engine for NVIDIA GPUs that serves as the engine behind Acellera's commercial ACEMD 5. The README puts the work at about 49 hours of agent time and invites anyone's coding agent to keep pushing its speed further.
+
+### [tinycoral](https://github.com/FrederikRogalski/tinycoral)
+- Model/Agent: AI agents (the repository does not name a specific model)
+- Build mode: Written by AI agents, with a human setting the goal and making the calls
+- Runs tinygrad models on Google's Coral USB Accelerator via a reverse-engineered instruction set, a new code generator, and a USB driver, making it possible to run a whole transformer on the stick.
+
+### [Solum Builder](https://github.com/pbexiga/solum-builder)
+- Model/Agent: Claude Opus 5.5
+- Build mode: Built with the model as a way to learn pedal building
+- A free, beginner-friendly circuit simulator for guitar-pedal builders. Draw a circuit, probe any point, twist its knobs, and hear it through an amp model; runs as a Mac app or in Docker.
+- Site: [solumfx.com/solum-builder](https://solumfx.com/solum-builder/)
 
 ---
 
-## Model showcases
+## Official model and lab showcases
 
-Works built by a single model on its own, shown with stills from [`media/`](media/) and linked to the creator's own pages. Stills are video frames or official assets, and copyright remains with the original authors (see [NOTICE](NOTICE.md)).
+First-party works built by a single model on its own, shown with stills from [`media/`](media/) and linked back to the creators' own pages. Stills come from video frames or official assets, and copyright remains with the original authors (see [NOTICE](NOTICE.md)).
 
 ### GPT-6 Astra (OpenAI)
 
-This section only includes projects produced directly by GPT-6 Astra: official OpenAI demos and write-ups where Astra builds an artifact.
+This section covers only projects produced directly by GPT-6 Astra in official OpenAI demos and write-ups where Astra builds an artifact.
 
-Source of truth: [GPT-6 Astra launch](https://openai.com/index/gpt-6-astra/) and linked OpenAI posts.
+Source of truth: [GPT-6 Astra launch](https://openai.com/index/gpt-6-astra/) and the linked OpenAI posts.
 
 #### Computer-use demos (launch page)
 
@@ -159,7 +250,7 @@ Source of truth: [GPT-6 Astra launch](https://openai.com/index/gpt-6-astra/) and
 
 Source: OpenAI · [launch · Cell-tracking workflow](https://openai.com/index/gpt-6-astra/)
 
-Astra builds and runs a microscopy cell-tracking workflow in JupyterLab (masks → tracks / lineage). This is a condensed official computer-use demo, not a journal paper.
+Astra sets up and runs a microscopy cell-tracking workflow in JupyterLab (masks → tracks / lineage). This is a condensed official computer-use demo, not a journal paper.
 
 ##### KiCad PCB (`chip_design`)
 
@@ -167,7 +258,7 @@ Astra builds and runs a microscopy cell-tracking workflow in JupyterLab (masks �
 
 Source: OpenAI · [launch](https://openai.com/index/gpt-6-astra/) · video `chip_design_no_captions_15s.mp4`
 
-Astra places components and routes a manufacturable PCB in KiCad (2D layout + 3D board). This is the launch electronics desk demo, not MultiQC or sequencing QC.
+Astra places components and routes a manufacturable PCB in KiCad, producing both the 2D layout and 3D board. This is the launch electronics desk demo, not MultiQC or sequencing QC.
 
 ##### FreeCAD five-speed transmission
 
@@ -175,7 +266,7 @@ Astra places components and routes a manufacturable PCB in KiCad (2D layout + 3D
 
 Source: OpenAI · [launch · Car transmission](https://openai.com/index/gpt-6-astra/)
 
-Turns a written brief into a detailed five-speed transmission concept in FreeCAD.
+Turns a written brief into a detailed five-speed transmission concept built in FreeCAD.
 
 ##### Gear motion (FreeCAD → Blender)
 
@@ -183,7 +274,7 @@ Turns a written brief into a detailed five-speed transmission concept in FreeCAD
 
 Source: OpenAI · [launch](https://openai.com/index/gpt-6-astra/) · video `gear-motion.mp4`
 
-Follows up on the same transmission project by animating the gears in motion in Blender.
+Picks up the same transmission build and animates its gears in motion in Blender.
 
 ##### Unity city scene
 
@@ -191,7 +282,7 @@ Follows up on the same transmission project by animating the gears in motion in 
 
 Source: OpenAI · [launch](https://openai.com/index/gpt-6-astra/) · asset `Unity-City-high-res.png`
 
-An aerial city scene assembled in Unity (official computer-use and game-assembly still).
+An aerial city scene put together in Unity, shown here as an official computer-use and game-assembly still.
 
 #### 3D scenes and architectural visualization
 
@@ -203,7 +294,7 @@ An aerial city scene assembled in Unity (official computer-use and game-assembly
 
 Source: OpenAI Developers · [Architectural visualization with Astra](https://developers.openai.com/blog/architectural-visualization-with-astra)
 
-An Astra-driven architectural visualization workflow for Solace, moving from research and modeling in Blender through to presentation in Unreal Engine.
+An Astra-driven architectural visualization workflow for Solace, taking the project from research and Blender modeling all the way to presentation in Unreal Engine.
 
 ##### HELIOS Dyson collector
 
@@ -219,7 +310,7 @@ A concept build of a HELIOS / Dyson-style collector from the same official archi
 
 Source: OpenAI Developers · [Architectural visualization with Astra](https://developers.openai.com/blog/architectural-visualization-with-astra)
 
-Astra models the AURELION-07 cruiser in Blender for the Shipyard project, featuring a tapered hull, segmented ring, and four drives, all with editable geometry and materials.
+Astra models the AURELION-07 cruiser in Blender for the Shipyard project, complete with a tapered hull, segmented ring, and four drives, keeping both geometry and materials editable.
 
 ##### Giverny water garden
 
@@ -227,7 +318,7 @@ Astra models the AURELION-07 cruiser in Blender for the Shipyard project, featur
 
 Source: OpenAI Developers · [Architectural visualization with Astra](https://developers.openai.com/blog/architectural-visualization-with-astra)
 
-Astra creates a Monet- and Giverny-inspired garden scene with a lily pond, bridge, and planting, featured in the same official architectural visualization write-up.
+A Monet- and Giverny-inspired garden scene built by Astra with a lily pond, bridge, and planting, from the same official architectural visualization write-up.
 
 #### Games
 
@@ -237,7 +328,7 @@ Astra creates a Monet- and Giverny-inspired garden scene with a lily pond, bridg
 
 Source: OpenAI Developers · [Building games with Astra](https://developers.openai.com/blog/how-to-build-games-with-astra)
 
-Astra models an editable ship in Blender (AURORA: 193 meshes converted into a runtime asset) for the Void Explorer game.
+Astra models the editable AURORA ship in Blender (193 meshes converted into a runtime asset) for the Void Explorer game.
 
 ##### Sunwake ocean + boat
 
@@ -245,7 +336,7 @@ Astra models an editable ship in Blender (AURORA: 193 meshes converted into a ru
 
 Source: OpenAI Developers · same [games](https://developers.openai.com/blog/how-to-build-games-with-astra) post
 
-Astra builds a custom Three.js water renderer alongside a Blender boat imported into Sunwake.
+Astra pairs a custom Three.js water renderer with a Blender boat imported into Sunwake.
 
 ##### Hollowflux water RPG
 
@@ -253,25 +344,32 @@ Astra builds a custom Three.js water renderer alongside a Blender boat imported 
 
 Source: OpenAI Developers · [Building games with Astra](https://developers.openai.com/blog/how-to-build-games-with-astra)
 
-Astra iterates on a code-drawn 2D action RPG centered on a simulated underground river, combining a water grid, currents, and combat mechanics.
+Astra iterates on a code-drawn 2D action RPG set around a simulated underground river, combining a water grid, currents, and combat mechanics.
 
 #### Astra: out of scope
 
-Removed or never listed:
+Left out on purpose (or removed):
 
-- Third-party X or blog "I used Astra to…" demos
-- Benchmark tables (GeneBench, OSWorld, EEBench, …), which are scores rather than projects
+- Third-party X posts or blog demos of the "I used Astra to…" variety
+- Benchmark tables (GeneBench, OSWorld, EEBench, …), which report scores rather than projects
 - Journalism or "reality check" rooms
 - Incorrect MultiQC attribution (never an Astra-built project; the launch electronics desk demo is KiCad)
-- The Ten Lean math essay (OpenAI's text refers to internal Astra rather than clearly public GPT-6 Astra builds)
+- The Ten Lean math essay (OpenAI's text points to internal Astra rather than clearly public GPT-6 Astra builds)
 
-For a broader collection of Astra links, see [helloianneo/awesome-gpt6-astra](https://github.com/helloianneo/awesome-gpt6-astra).
+For a broader roundup of Astra links, see [helloianneo/awesome-gpt6-astra](https://github.com/helloianneo/awesome-gpt6-astra).
+
+
+---
+
+## Archive: AI for Science
+
+All 21 AI-for-Science entries from the earlier incarnation of this list (spanning protein models, math search, materials, weather forecasting, chemistry agents, and AI research teams) stay untouched in [archive/ai-science.md](archive/ai-science.md).
 
 ---
 
 ## Adding entries
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). To add a project, include a primary source you have read, something people can open, one or two lines with numbers taken from that source, the matching entry in both READMEs, and a row in [SOURCES_READ.tsv](SOURCES_READ.tsv) for every page you used.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the full checklist. To add a project, bring a primary source you have actually read that names the AI model or agent behind it, something people can open, one or two straight factual sentences, the matching entry in both READMEs, and a row in [SOURCES_READ.tsv](SOURCES_READ.tsv) for every page you used. A blank template lives in [templates/ENTRY.md](templates/ENTRY.md).
 
 ---
 
