@@ -2,11 +2,11 @@
 
 [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
 
-[English](README.md) · 中文
+[English](README.md) | 中文
 
-这份清单专门收录真正由 AI 模型和编程智能体做出来、而且本身就挺有意思的项目：编译器、模拟器、操作系统、数据库、点开就能玩的游戏、顺手的小应用、3D 世界、合成器、纯代码生成的短片，以及科学软件。每个条目都附上公开仓库或官方页面链接，只标注项目自身来源点名的模型或智能体，并简要写明它是怎么磨出来的。所有模型与构建信息均取自项目 README、仓库描述或作者本人的文章，核对于 2026-12-28，逐条记在 [SOURCES_READ.tsv](SOURCES_READ.tsv) 里。
+一份收录由 AI 模型和编程智能体做出来的开源项目的清单：编译器、模拟器、操作系统、数据库、游戏、应用、3D 场景、合成器和科学软件。每个条目都链到公开仓库或官方页面，写明项目自身来源点名的模型或智能体，并简要说明它是怎么做出来的。模型与构建信息取自各项目的 README、仓库描述或作者文章，核对于 2026-12-28，记在 [SOURCES_READ.tsv](SOURCES_READ.tsv)。
 
-本仓库最早叫 `awesome-astra-science`，收的是 AI 科学项目。原来的 21 条原封不动地留在 [AI 科学项目归档](archive/ai-science.zh.md) 中，旧清单里的 12 件 GPT-6 Astra 官方作品则保留在下面的 [官方模型与实验室作品展示](#官方模型与实验室作品展示)。
+本仓库最早叫 `awesome-astra-science`，是一份 AI 科学项目清单。原来的 21 条原样保留在 [AI 科学项目归档](archive/ai-science.zh.md)。旧清单里的 12 件 GPT-6 Astra 官方作品在下面的 [官方模型与实验室作品展示](#官方模型与实验室作品展示)。
 
 ## 什么样的项目算「AI 做出来的」
 
@@ -369,7 +369,7 @@ Astra 迭代打磨的一款纯代码绘制 2D 动作 RPG，围绕模拟出的地
 
 ## 新增条目
 
-完整规则请看 [CONTRIBUTING.md](CONTRIBUTING.md)。简而言之，提 PR 时请带上你亲眼读过、且写明背后模型或智能体的一手来源，附上外人能直接打开的链接、一两句实在的说明，同步更新中英文两份 README，并把用到的每个页面补进 [SOURCES_READ.tsv](SOURCES_READ.tsv)。空白模板在 [templates/ENTRY.md](templates/ENTRY.md)。
+完整清单见 [CONTRIBUTING.md](CONTRIBUTING.md)。要新增一个项目，请带上你读过、并写明背后 AI 模型或智能体的一手来源，一个外人能打开的链接，以及一两句实在的说明。
 
 ---
 

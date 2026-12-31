@@ -2,11 +2,11 @@
 
 [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
 
-English · [中文](README.zh.md)
+English | [中文](README.zh.md)
 
-A hand-picked list of genuinely interesting projects built by AI models and coding agents: compilers, emulators, operating systems, databases, playable games, handy apps, 3D worlds, synths, code-made films, and scientific software. Every entry points to a public repo or an official page, credits the model or agent named by the project's own source, and notes briefly how it came together. All model and build details come straight from each project's README, repository description, or author write-up, checked on 2026-12-28 and logged in [SOURCES_READ.tsv](SOURCES_READ.tsv).
+A list of open-source projects built by AI models and coding agents: compilers, emulators, operating systems, databases, games, apps, 3D scenes, synths and scientific software. Each entry links to a public repository or an official page, names the model or agent that the project's own source names, and says briefly how it was built. Model and build details come from each project's README, repository description or author write-up. They were checked on 2026-12-28 and logged in [SOURCES_READ.tsv](SOURCES_READ.tsv).
 
-This repo started out as `awesome-astra-science`, cataloging AI projects in science. Those 21 original entries remain untouched in the [AI-for-Science archive](archive/ai-science.md), and the 12 official GPT-6 Astra works from the old list live below under [Official model and lab showcases](#official-model-and-lab-showcases).
+The repository started as `awesome-astra-science`, a list of AI projects in science. Those 21 entries are kept unchanged in the [AI-for-Science archive](archive/ai-science.md). The 12 official GPT-6 Astra works from that list are under [Official model and lab showcases](#official-model-and-lab-showcases).
 
 ## What counts as "built by AI"
 
@@ -369,7 +369,7 @@ All 21 AI-for-Science entries from the earlier incarnation of this list (spannin
 
 ## Adding entries
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for the full checklist. To add a project, bring a primary source you have actually read that names the AI model or agent behind it, something people can open, one or two straight factual sentences, the matching entry in both READMEs, and a row in [SOURCES_READ.tsv](SOURCES_READ.tsv) for every page you used. A blank template lives in [templates/ENTRY.md](templates/ENTRY.md).
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the full checklist. To add a project, bring a primary source you have read that names the AI model or agent behind it, something people can open, and one or two factual sentences.
 
 ---
 
